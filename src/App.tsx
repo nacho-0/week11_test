@@ -13,7 +13,7 @@ import {
   createDiary,
   updateDiary,
   deleteDiary,
-} from "./api/diaryAPI";
+} from "./api/diaryApi";
 
 type DiaryItem = {
   id: number;
