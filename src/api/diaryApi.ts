@@ -1,6 +1,6 @@
     import axios from "axios";
 
-    export type Diary = {
+    export type DiaryItem = {
         id: number;
         createdDate: number;
         emotionId: number;
@@ -26,7 +26,7 @@
     // 목록 조회
     export const getDiaries = async (month: string) => {
         try {
-            const res = await api.get<Diary[]>("/api/diaries", {
+            const res = await api.get<DiaryItem[]>("/api/diaries", {
                 params: { month },
             });
             return res.data;
@@ -40,9 +40,7 @@
     // 단건 조회
     export const getDiary = async (id: number) => {
         try {
-            const res = await api.get<Diary[]>("/api/diaries", {
-                params: { month },
-            });
+            const res = await api.get<DiaryItem[]>(`/api/diaries/${id}`);
             return res.data;
         } catch (e) {
             console.log(e);
@@ -54,7 +52,7 @@
     // 생성
     export const createDiary = async (data: DiaryRequest) => {
         try {
-        const res = await api.post<Diary>("/api/diaries", data);
+        const res = await api.post<DiaryItem>("/api/diaries", data);
         return res.data;
         } catch (e) {
             console.log(e);
@@ -66,7 +64,7 @@
     // 수정
     export const updateDiary = async (id: number, data: DiaryRequest) => {
         try {
-        const res = await api.put<Diary>(`/api/diaries/${id}`, data);
+        const res = await api.put<DiaryItem>(`/api/diaries/${id}`, data);
         return res.data;
         } catch (e) {
             console.log(e);

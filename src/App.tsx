@@ -1,5 +1,5 @@
 import "./App.css";
-import { useReducer, createContext, useEffect, useState } from "react";
+import { useReducer, createContext, useEffect, useState, type AnyActionArg } from "react";
 import { Routes, Route } from "react-router-dom";
 
 import Home from "./pages/Home";
@@ -23,21 +23,13 @@ type DiaryItem = {
 };
 
 type Action =
-  | {
-      type: "INIT";
-      data: DiaryItem[];
+  | {type: "INIT";data: DiaryItem[];
     }
-  | {
-      type: "CREATE";
-      data: DiaryItem;
+  | {type: "CREATE";data: DiaryItem;
     }
-  | {
-      type: "UPDATE";
-      data: DiaryItem;
+  | {type: "UPDATE";data: DiaryItem;
     }
-  | {
-      type: "DELETE";
-      id: number;
+  | {type: "DELETE";id: number;
     };
 
 type DispatchContextType = {
@@ -98,11 +90,14 @@ function App() {
 
   const refreshDiaries = async (month = getMonthString(new Date())) => {
     const diaries = await getDiaries(month);
-
-    dispatch({
-      type: "INIT",
-      data: diaries,
-    });
+    if (diaries) {
+      dispatch({
+        type: "INIT",
+        data: diaries,
+      });
+     } else {
+      console.log("개같은 오류 발생")
+     }
   };
 
   useEffect(() => {
@@ -130,11 +125,15 @@ function App() {
         emotionId,
         content,
       });
-
+    if (newDiary) {
       dispatch({
         type: "CREATE",
         data: newDiary,
       });
+     } else {
+      console.log("개같은 오류 발생")
+    }
+
     } catch (error) {
       console.error("일기 생성 실패:", error);
     }
@@ -152,11 +151,14 @@ function App() {
         emotionId,
         content,
       });
-
+    if (updatedDiary) {
       dispatch({
-        type: "UPDATE",
+        type: "CREATE",
         data: updatedDiary,
       });
+     } else {
+      console.log("개같은 오류 발생")
+    }
     } catch (error) {
       console.error("일기 수정 실패:", error);
     }
