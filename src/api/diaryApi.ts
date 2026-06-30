@@ -20,7 +20,7 @@
     };
 
     const api = axios.create({
-        baseURL: "http://3.34.8.218:8080/swagger-ui",
+        baseURL: "http://3.34.8.218:8080",
     });
 
     // 목록 조회
